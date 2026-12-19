@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FC 27 Squad Cost Calculator</title>
+<style>
+body { font-family: Arial; max-width: 600px; margin: 30px auto; padding: 20px; background: #111; color: white; }
+input, button { padding: 12px; margin: 6px 0; width: 100%; box-sizing: border-box; }
+input { background: #222; color: white; border: 1px solid #555; }
+button { background: #19a76b; color: white; border: 0; font-weight: bold; }
+.card { background: #222; padding: 15px; margin-top: 12px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>FC 27 Squad Calculator</h1>
+<p>Track player ratings and squad costs.</p>
+
+<input id="player" placeholder="Player name">
+<input id="rating" type="number" placeholder="Player rating (e.g. 86)">
+<input id="price" type="number" placeholder="Player price in coins">
+
+<button onclick="addPlayer()">Add Player</button>
+
+<div class="card">
+<h2>Squad Players</h2>
+<div id="players"></div>
+<h3>Total Cost: <span id="total">0</span> coins</h3>
+</div>
+
+<script>
+let squad = [];
+
+function addPlayer() {
+ const name = document.getElementById("player").value.trim();
+ const rating = Number(document.getElementById("rating").value);
+ const price = Number(document.getElementById("price").value);
+
+ if (!name || rating < 1 || rating > 99 || price < 0 ||
+     document.getElementById("price").value === "") {
+   alert("Enter a valid name, rating and price.");
+   return;
+ }
+
+ squad.push({name, rating, price});
+ render();
+ document.getElementById("player").value = "";
+ document.getElementById("rating").value = "";
+ document.getElementById("price").value = "";
+}
+
+function render() {
+ document.getElementById("players").innerHTML = squad.map(p =>
+ `<p>${p.name} | ${p.rating} OVR | ${p.price.toLocaleString()} coins</p>`
+ ).join("");
+
+ document.getElementById("total").textContent =
+ squad.reduce((sum, p) => sum + p.price, 0).toLocaleString();
+}
+</script>
+</body>
+</html>
